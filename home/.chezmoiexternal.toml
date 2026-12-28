@@ -1,0 +1,10 @@
+# 外部の Claude Code skill（リポには含めず、apply 時に取得する）
+# 更新するときは差分を確認してから url の commit SHA を書き換える
+
+# https://github.com/cloudflare/security-audit-skill (MIT)
+[".claude/skills/security-audit"]
+type = "archive"
+url = "https://github.com/cloudflare/security-audit-skill/archive/ff8913ca900023b4b50b7d0db54fb9c321d7d29f.tar.gz"
+exact = true
+stripComponents = 3
+include = ["*/skills/security-audit/**"]
