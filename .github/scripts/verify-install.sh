@@ -21,7 +21,14 @@ check() {
 
 echo "## dotfiles"
 check "適用後に差分がない" chezmoi verify --source "$GITHUB_WORKSPACE"
-check "外部 skill" test -s "$HOME/.claude/skills/security-audit/SKILL.md"
+skills_generated() {
+    (cd "$HOME/.config/rulesync" && mise exec -- rulesync generate --check) || return 1
+    local s
+    for s in .claude/skills/security-audit .agents/skills/security-audit .claude/skills/humanizer-ja .agents/skills/humanizer-ja; do
+        [ -s "$HOME/$s/SKILL.md" ] || { echo "$s がない"; return 1; }
+    done
+}
+check "skill が Claude と Codex に生成されている" skills_generated
 check "git config" git config --global --get user.name
 
 echo "## mise"

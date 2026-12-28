@@ -1,0 +1,21 @@
+{
+  "$schema": "https://github.com/dyoshikawa/rulesync/releases/latest/download/config-schema.json",
+  // ~/.claude/skills と ~/.agents/skills（Codex）に生成する
+  "global": true,
+  "targets": ["claudecode", "codexcli"],
+  "features": ["skills"],
+  // true にすると、rulesync が作っていない skill まで消える
+  "delete": false,
+  // 外部の skill。commit は rulesync.lock で固定する
+  // 更新: rulesync install --update → 差分を確認 → chezmoi re-add ~/.config/rulesync/rulesync.lock
+  "sources": [
+    // MIT
+    {
+      "source": "https://github.com/cloudflare/security-audit-skill",
+      "transport": "git",
+      "ref": "main",
+      "path": "skills",
+      "skills": ["security-audit"]
+    }
+  ]
+}

@@ -1,11 +1,13 @@
 ---
 name: "artifact-default-design"
 description: "Use whenever building any HTML artifact, page, explainer, dashboard, tool or diagram for Ran: apply the Artifact Default design system (GitHub Primer based) unless another style is requested."
+# Artifact ツールは Claude にしかない
+targets: ["claudecode"]
 ---
 
 # Artifact Default を既定デザインにする
 
-> この skill の正本は chezmoi 管理の dotfiles（`home/dot_claude/skills/artifact-default-design/`）。変更はそこで行い、claude.ai 側の skill には同じ内容を反映する。
+> この skill の正本は chezmoi 管理の dotfiles（`home/dot_config/rulesync/dot_rulesync/skills/artifact-default-design/`）。変更はそこで行い、claude.ai 側の skill には同じ内容を反映する。
 
 Artifact（手書きの HTML ページ）を作るときは、指示がない限りデザインシステム「Artifact Default」を使う。
 

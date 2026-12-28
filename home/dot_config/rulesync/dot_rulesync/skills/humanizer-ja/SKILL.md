@@ -8,11 +8,12 @@ description: |
   どころ（推量の断定化、異なるものの同一視、因果の機構の省略）も点検する。診断レポートではなく、
   読める日本語そのものを返すことを最優先にする。
 license: MIT
-allowed-tools:
-  - Read
-  - Write
-  - Edit
-  - AskUserQuestion
+claudecode:
+  allowed-tools:
+    - Read
+    - Write
+    - Edit
+    - AskUserQuestion
 metadata:
   version: 0.2.0
   compatibility: claude-code, opencode
