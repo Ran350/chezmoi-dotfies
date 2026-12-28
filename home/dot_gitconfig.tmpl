@@ -38,6 +38,12 @@ gg = grep --break --heading -n
 rebase = false
 ff = only
 
+{{ if eq .chezmoi.os "darwin" -}}
+# 下の GitHub 用の設定より前に置く（後ろだと GitHub のトークンもキーチェーンに保存しようとする）
+[credential]
+helper = osxkeychain
+
+{{ end -}}
 # GitHub の認証は gh に任せ、平文の ~/.git-credentials は使わない
 [credential "https://github.com"]
 helper =
@@ -46,10 +52,7 @@ helper = !$HOME/.local/share/mise/shims/gh auth git-credential
 [credential "https://gist.github.com"]
 helper =
 helper = !$HOME/.local/share/mise/shims/gh auth git-credential
-{{ if eq .chezmoi.os "darwin" }}
-[credential]
-helper = osxkeychain
-{{ end }}
+
 [init]
 defaultBranch = main
 
