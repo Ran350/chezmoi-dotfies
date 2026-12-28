@@ -1,7 +1,6 @@
 # Dotfiles
 
-[![Test Ubuntu](https://github.com/Ran350/chezmoi-dotfies/actions/workflows/test-ubuntu.yml/badge.svg)](https://github.com/Ran350/chezmoi-dotfies/actions/workflows/test-ubuntu.yml)
-[![Test macOS](https://github.com/Ran350/chezmoi-dotfies/actions/workflows/test-macos.yml/badge.svg)](https://github.com/Ran350/chezmoi-dotfies/actions/workflows/test-macos.yml)
+[![Install](https://github.com/Ran350/chezmoi-dotfies/actions/workflows/install.yml/badge.svg)](https://github.com/Ran350/chezmoi-dotfies/actions/workflows/install.yml)
 
 My dotfiles managed by [chezmoi](https://www.chezmoi.io/).
 
@@ -10,7 +9,7 @@ My dotfiles managed by [chezmoi](https://www.chezmoi.io/).
 ### Quick Install
 
 ```bash
-sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply https://github.com/ran350/chezmoi-dotfiles.git
+sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply https://github.com/Ran350/chezmoi-dotfies.git
 ```
 
 ## 🛠️ Usage

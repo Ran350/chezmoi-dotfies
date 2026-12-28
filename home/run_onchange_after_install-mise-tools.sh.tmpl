@@ -1,0 +1,12 @@
+#!/bin/bash
+# mise のツールを入れる。config.toml が配置された後に実行する必要があるので after にする
+# config: {{ include "dot_config/mise/config.toml" | sha256sum }}
+{{ if stat (joinPath .chezmoi.sourceDir "dot_config/mise/mise.lock") -}}
+# lock: {{ include "dot_config/mise/mise.lock" | sha256sum }}
+{{ end -}}
+set -eu
+
+export PATH="/opt/homebrew/bin:$HOME/.local/bin:$PATH"
+cd "$HOME"
+echo "📦 Installing tools via mise..."
+mise install --yes
