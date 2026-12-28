@@ -11,7 +11,8 @@
 
 [settings]
 # 解決したバージョンとチェックサムを ~/.config/mise/mise.lock に固定する
-# 更新: mise upgrade → 差分を確認 → chezmoi re-add ~/.config/mise/mise.lock
+# npm ツールの依存は ~/.config/mise/locks/ に入るので、必ずセットで管理する
+# 更新: mise upgrade → chezmoi add ~/.config/mise/mise.lock ~/.config/mise/locks → 差分を確認して PR
 lockfile = true
 lockfile_platforms = ["macos-arm64", "linux-x64"]
 

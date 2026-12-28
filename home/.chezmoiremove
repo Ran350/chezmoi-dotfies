@@ -1,4 +1,7 @@
 # 管理から外したファイル（適用先からも削除する）
+.agents/skills/jj
+.agents/skills/typescript-practice
+.claude/rules/jj-practice.md
 .claude/skills/jj
 .claude/skills/typescript-practice
 .config/jj
