@@ -38,9 +38,18 @@ gg = grep --break --heading -n
 rebase = false
 ff = only
 
-[credential]
-helper = store
+# GitHub の認証は gh に任せ、平文の ~/.git-credentials は使わない
+[credential "https://github.com"]
+helper =
+helper = !$HOME/.local/share/mise/shims/gh auth git-credential
 
+[credential "https://gist.github.com"]
+helper =
+helper = !$HOME/.local/share/mise/shims/gh auth git-credential
+{{ if eq .chezmoi.os "darwin" }}
+[credential]
+helper = osxkeychain
+{{ end }}
 [init]
 defaultBranch = main
 

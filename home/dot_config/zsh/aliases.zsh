@@ -21,6 +21,9 @@ alias sudo='sudo '
 
 if type trash-put &>/dev/null; then
     alias rm=trash-put
+elif [[ -x /opt/homebrew/opt/trash/bin/trash ]]; then
+    # Homebrew の trash は keg-only で PATH に入らない。rm の -r / -f なども受け付ける
+    alias rm=/opt/homebrew/opt/trash/bin/trash
 fi
 
 #--------------------------------------------------------------#
@@ -28,7 +31,6 @@ fi
 #--------------------------------------------------------------#
 alias v='code'
 alias mr='mise run '
-alias z="zellij "
 
 #--------------------------------------------------------------#
 ##        ディレクトリ移動                                    ##
