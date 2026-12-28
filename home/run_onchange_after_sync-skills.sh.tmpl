@@ -1,0 +1,14 @@
+#!/bin/bash
+# skill を rulesync で Claude と Codex に配る。mise のツールを入れた後に実行される（名前順）
+{{ range glob (joinPath .chezmoi.sourceDir "dot_config/rulesync/**") -}}
+{{ if not (stat .).isDir -}}
+# {{ . | trimPrefix $.chezmoi.sourceDir }}: {{ include . | sha256sum }}
+{{ end -}}
+{{ end -}}
+set -eu
+
+export PATH="/opt/homebrew/bin:$HOME/.local/bin:$PATH"
+cd "$HOME/.config/rulesync"
+echo "🧩 Syncing skills via rulesync..."
+mise exec -- rulesync install --frozen
+mise exec -- rulesync generate

@@ -1,0 +1,19 @@
+{
+  "lockfileVersion": 1,
+  "sources": {
+    "cloudflare/security-audit-skill": {
+      "requestedRef": "main",
+      "resolvedRef": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "resolvedAt": "2026-12-28T16:04:26.215Z",
+      "skills": {
+        "security-audit": {
+          "integrity": "sha256-bcbbc2f4c650136513e36035e18899eec30f45d0432e26cf32e4acacbc6accf9"
+        }
+      },
+      "skillSelection": [
+        "security-audit"
+      ],
+      "skillsPath": "skills"
+    }
+  }
+}

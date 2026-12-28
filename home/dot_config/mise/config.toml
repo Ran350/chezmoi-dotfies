@@ -35,7 +35,7 @@ lockfile_platforms = ["macos-arm64", "linux-x64"]
 "aqua:lsd-rs/lsd" = "latest"
 "aqua:j178/prek" = "latest"
 "aqua:BurntSushi/ripgrep" = "latest"
-"aqua:dyoshikawa/rulesync" = "latest"
+"aqua:dyoshikawa/rulesync" = "56.0.1" # skill の生成結果が変わりうるので固定する
 
 # npm packages
 "npm:@antfu/ni" = "latest"
