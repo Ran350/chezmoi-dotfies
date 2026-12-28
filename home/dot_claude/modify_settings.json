@@ -1,0 +1,23 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  ここに書いた項目だけを上書きし、手元の他の設定には触らない。
+  Claude Code 自身もこのファイルを書き換えるため、丸ごとは管理しない。
+  差がなければ、並び順の違いで差分が出ないよう元の内容をそのまま返す。
+*/ -}}
+{{- $managed := dict
+  "permissions" (dict "defaultMode" (get . "claude_default_mode" | default "acceptEdits"))
+  "enabledPlugins" (dict
+    "github@claude-plugins-official" true
+    "code-simplifier@claude-plugins-official" true
+    "frontend-design@claude-plugins-official" true
+  )
+  "language" "日本語"
+  "theme" "dark"
+-}}
+{{- $current := .chezmoi.stdin | trim | default "{}" | fromJson -}}
+{{- $merged := mergeOverwrite (deepCopy $current) $managed -}}
+{{- if eq ($current | toJson) ($merged | toJson) -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{ $merged | toPrettyJson }}
+{{- end -}}
