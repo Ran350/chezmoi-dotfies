@@ -1,0 +1,3 @@
+# 管理から外したファイル（適用先からも削除する）
+.claude/skills/jj
+.claude/skills/typescript-practice
