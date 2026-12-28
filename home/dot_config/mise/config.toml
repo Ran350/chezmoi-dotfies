@@ -9,46 +9,36 @@
 #   4. http     - 上記以外
 # =============================================================================
 
+[settings]
+# 解決したバージョンとチェックサムを ~/.config/mise/mise.lock に固定する
+# 更新: mise upgrade → 差分を確認 → chezmoi re-add ~/.config/mise/mise.lock
+lockfile = true
+lockfile_platforms = ["macos-arm64", "linux-x64"]
+
 [tools]
 # Languages & Runtimes (core backends)
 "core:node" = "lts"
 "core:go" = "latest"
-"core:rust" = "latest"
-"core:bun" = "latest"
 
 # Package Managers
 "aqua:pnpm/pnpm" = "latest"
-"aqua:yarnpkg/berry" = "latest"
 "aqua:astral-sh/uv" = "latest"
 
 # CLI Tools (aqua backend)
-"aqua:aws/aws-cli" = "latest"
 "aqua:sharkdp/bat" = "latest"
 "aqua:anthropics/claude-code" = "latest"
-"aqua:denoland/deno" = "latest"
-"aqua:Kitware/CMake" = "latest"
-"aqua:docker/compose" = "latest"
 "aqua:junegunn/fzf" = "latest"
 "aqua:x-motemen/ghq" = "latest"
-"aqua:jesseduffield/lazygit" = "latest"
 "aqua:cli/cli" = "latest"
 "aqua:git-lfs/git-lfs" = "latest"
-"aqua:jj-vcs/jj" = "latest"
 "aqua:jqlang/jq" = "latest"
 "aqua:lsd-rs/lsd" = "latest"
-"aqua:neovim/neovim" = "latest"
 "aqua:j178/prek" = "latest"
 "aqua:BurntSushi/ripgrep" = "latest"
 "aqua:dyoshikawa/rulesync" = "latest"
-"aqua:starship/starship" = "latest"
-"aqua:google/yamlfmt" = "latest"
-"aqua:zellij-org/zellij" = "latest"
-"aqua:ajeetdsouza/zoxide" = "latest"
 
 # npm packages
 "npm:@antfu/ni" = "latest"
-"npm:secretlint" = "latest"
-"npm:wrangler" = "latest"
 "npm:difit" = "latest"
 
 # Environment Variables

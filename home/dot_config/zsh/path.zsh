@@ -10,7 +10,6 @@ typeset -U path  # Remove duplicates
 ##        PATH                                                ##
 #--------------------------------------------------------------#
 path=(
-  $HOME/.cargo/bin           # rust
   /opt/homebrew/bin          # homebrew
   $HOME/go/bin               # Go
   $HOME/Library/pnpm         # pnpm
@@ -18,7 +17,6 @@ path=(
   $HOME/dotfiles/bin         # dotfiles bin
   "$HOME/Library/Application Support/Coursier/bin"  # Coursier
   $HOME/.fzf/bin             # fzf
-  $HOME/.bun/bin             # bun
   /opt/homebrew/opt/openjdk/bin  # openjdk
   $path
 )
@@ -31,6 +29,3 @@ case ":$PATH:" in
 *":$PNPM_HOME:"*) ;;
 *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
-
-# bun
-export BUN_INSTALL="$HOME/.bun"

@@ -1,3 +1,8 @@
 # 管理から外したファイル（適用先からも削除する）
 .claude/skills/jj
 .claude/skills/typescript-practice
+.config/jj
+.config/nvim
+.config/zellij
+.config/zeno
+.zprezto
