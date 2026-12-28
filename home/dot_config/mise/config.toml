@@ -42,6 +42,7 @@
 "aqua:dyoshikawa/rulesync" = "latest"
 "aqua:starship/starship" = "latest"
 "aqua:google/yamlfmt" = "latest"
+"aqua:nektos/act" = "latest"
 "aqua:zellij-org/zellij" = "latest"
 "aqua:ajeetdsouza/zoxide" = "latest"
 
