@@ -1,0 +1,51 @@
+name: Install
+
+# dry-run ではなく、まっさらな runner に実際にインストールして検証する
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # ツールの多くが latest なので、変更がなくても週1回確かめる
+    - cron: "17 21 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  install:
+    name: install (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      # mise が GitHub API の rate limit に当たらないようにする（読み取り専用）
+      GITHUB_TOKEN: ${{ github.token }}
+      # runner に最初から入っていて cask と衝突する
+      HOMEBREW_BUNDLE_CASK_SKIP: google-chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install chezmoi
+        run: |
+          sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install dotfiles
+        run: |
+          chezmoi init --apply --force --source "$GITHUB_WORKSPACE" \
+            --promptString "GitHub username=testuser" \
+            --promptString "GitHub email address=test@example.com"
+
+      - name: Verify
+        run: .github/scripts/verify-install.sh
