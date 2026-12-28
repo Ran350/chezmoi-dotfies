@@ -2,6 +2,8 @@
 # インストール後の状態を検証する。1つでも失敗したら最後に exit 1
 set -uo pipefail
 export PATH="/opt/homebrew/bin:$HOME/.local/bin:$PATH"
+# 検証中に mise が不足分を自動で入れて、失敗を隠さないようにする
+export MISE_EXEC_AUTO_INSTALL=0 MISE_NOT_FOUND_AUTO_INSTALL=0
 cd "$HOME" || exit 1
 
 failed=0
