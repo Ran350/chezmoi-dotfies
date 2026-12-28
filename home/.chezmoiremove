@@ -1,8 +1,12 @@
 # 管理から外したファイル（適用先からも削除する）
 .agents/skills/jj
+.agents/skills/justfile
+.agents/skills/moonbit-practice
 .agents/skills/typescript-practice
 .claude/rules/jj-practice.md
 .claude/skills/jj
+.claude/skills/justfile
+.claude/skills/moonbit-practice
 .claude/skills/typescript-practice
 .config/jj
 .config/nvim
